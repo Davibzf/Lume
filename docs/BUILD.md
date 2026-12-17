@@ -29,7 +29,7 @@ O script verifica SHA256 da fonte oficial, compila para Windows x64 e gera a con
 
 ## Releases
 
-O workflow do repositório executa testes e publica artifacts de compilação. Tags `v*` geram uma release com os pacotes e fontes correspondentes. Para mudar a versão, atualize `version.py` e o `PRODUCT_CODE` no instalador. Preserve `UPGRADE_CODE`, GUIDs dos componentes existentes e a pasta `%LOCALAPPDATA%\TranscreveLocal`.
+O workflow do repositório executa testes e publica artifacts de compilação. Tags `v*` geram uma release com os pacotes e fontes correspondentes. O build roda com token somente leitura em PRs, na `main` e em tags; apenas o job `release`, executado em push de tag `v*`, tem `contents: write`. Ele recebe os anexos do build por artifact e roda `scripts/verify_release_assets.py`, que confere `SHA256SUMS.txt`, `runtime-lock.json` e a fonte do FFmpeg antes de publicar. Mantenha `refs/tags/v*` protegida por regra no repositório. Para mudar a versão, atualize `version.py` e o `PRODUCT_CODE` no instalador. Preserve `UPGRADE_CODE`, GUIDs dos componentes existentes e a pasta `%LOCALAPPDATA%\TranscreveLocal`.
 
 Não versionar `vendor`, modelos, mídia, logs ou arquivos de saída. Não publicar o executável sem passar no smoke test e sem os avisos/fontes dos componentes de terceiros.
 
